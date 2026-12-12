@@ -41,5 +41,5 @@ export const Anwar: React.FC<CharProps> = ({talking, wave, scale = 1, offset = 0
 );
 
 export const Aina: React.FC<CharProps> = ({talking, point, scale = 1, offset = 37}) => (
-	<Figure src="aina.png" h={440 * scale} ratio={897 / 1908} talking={talking} active={point} offset={offset} />
+	<Figure src="aina.png" h={340 * scale} ratio={897 / 1908} talking={talking} active={point} offset={offset} />
 );

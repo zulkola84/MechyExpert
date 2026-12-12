@@ -472,8 +472,8 @@ const S9Penutup: React.FC<{dur: number}> = ({dur}) => {
 				<div style={{fontSize: 96, fontWeight: 900}}>Terima kasih kerana menonton!</div>
 				<div style={{fontSize: 40, color: C.yellow, fontWeight: 700, marginTop: 10}}>Perdana Menteri Malaysia Ke-10 · Dato&apos; Seri Anwar Ibrahim</div>
 			</div>
-			<div style={{position: 'absolute', left: 560, bottom: 30}}>
-				<Aina talking scale={1.1} />
+			<div style={{position: 'absolute', left: 760, bottom: 30}}>
+				<Aina talking scale={1.05} />
 			</div>
 			<div style={{position: 'absolute', left: 980, bottom: 30}}>
 				<Anwar wave scale={1.05} />
@@ -531,15 +531,19 @@ export const CharacterSheet: React.FC = () => (
 		<div style={{position: 'absolute', left: 60, top: 890, width: 760, fontSize: 24, color: C.blue, lineHeight: 1.4}}>
 			<b style={{fontSize: 32}}>Anwar Ibrahim</b> — gaya karikatur 3D: songkok hitam, cermin mata, baju Melayu biru muda, samping songket biru-emas, pin bendera, melambai mesra.
 		</div>
-		<div style={{position: 'absolute', left: 1000, top: 260}}>
-			<Aina scale={1.3} />
+		<div style={{position: 'absolute', left: 1040, top: 425}}>
+			<Aina scale={1.25} />
 		</div>
-		<div style={{position: 'absolute', left: 1400, top: 260}}>
-			<Aina scale={0.8} point talking offset={20} />
+		<div style={{position: 'absolute', left: 1400, top: 335}}>
+			<Aina scale={0.75} point talking offset={20} />
 			<div style={{fontSize: 22, color: '#55607F', textAlign: 'center'}}>Animasi: bernafas · beralun · melantun</div>
 		</div>
 		<div style={{position: 'absolute', left: 1000, top: 890, width: 820, fontSize: 24, color: C.blue, lineHeight: 1.4}}>
 			<b style={{fontSize: 32}}>Aina (pencerita)</b> — pelajar gaya 3D: tudung & baju kurung bunga merah jambu, tanda nama, memegang buku “Kisah Dato’ Seri Anwar Ibrahim”.
+		</div>
+		<div style={{position: 'absolute', left: 1640, top: 300, width: 220, fontSize: 24, color: C.blue, lineHeight: 1.35}}>
+			<b>Nisbah ketinggian</b>
+			<br />Aina ≈ 65% ketinggian Dato&apos; Seri (kanak-kanak sekolah rendah)
 		</div>
 		<div style={{position: 'absolute', right: 60, top: 160, display: 'flex', gap: 14}}>
 			{[C.blue, C.red, C.yellow, '#8EC1E8', '#C9A24A', '#F4B8C8'].map((c) => (
