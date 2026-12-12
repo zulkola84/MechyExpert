@@ -522,27 +522,27 @@ export const CharacterSheet: React.FC = () => (
 			Reka Bentuk Watak <span style={{color: C.yellow, marginLeft: 20}}>· PM Malaysia Ke-10</span>
 		</div>
 		<div style={{position: 'absolute', left: 60, top: 200}}>
-			<Anwar scale={1.3} />
+			<Anwar scale={1.25} />
 		</div>
 		<div style={{position: 'absolute', left: 500, top: 200}}>
 			<Anwar scale={0.75} wave talking offset={12} />
-			<div style={{fontSize: 22, color: '#55607F', textAlign: 'center'}}>Pose: melambai + bercakap</div>
+			<div style={{fontSize: 22, color: '#55607F', textAlign: 'center'}}>Animasi: bernafas · beralun · melantun</div>
 		</div>
 		<div style={{position: 'absolute', left: 60, top: 890, width: 760, fontSize: 24, color: C.blue, lineHeight: 1.4}}>
-			<b style={{fontSize: 32}}>Anwar Ibrahim</b> — songkok hitam, rambut sisi putih, cermin mata nipis, sut biru gelap, tali leher merah, pin bendera.
+			<b style={{fontSize: 32}}>Anwar Ibrahim</b> — gaya karikatur 3D: songkok hitam, cermin mata, baju Melayu biru muda, samping songket biru-emas, pin bendera, melambai mesra.
 		</div>
 		<div style={{position: 'absolute', left: 1000, top: 260}}>
 			<Aina scale={1.3} />
 		</div>
 		<div style={{position: 'absolute', left: 1400, top: 260}}>
 			<Aina scale={0.8} point talking offset={20} />
-			<div style={{fontSize: 22, color: '#55607F', textAlign: 'center'}}>Pose: menunjuk + bercakap</div>
+			<div style={{fontSize: 22, color: '#55607F', textAlign: 'center'}}>Animasi: bernafas · beralun · melantun</div>
 		</div>
 		<div style={{position: 'absolute', left: 1000, top: 890, width: 820, fontSize: 24, color: C.blue, lineHeight: 1.4}}>
-			<b style={{fontSize: 32}}>Aina (pencerita)</b> — pelajar bertudung biru muda, blazer kuning, memegang tablet, ekspresif & ceria.
+			<b style={{fontSize: 32}}>Aina (pencerita)</b> — pelajar gaya 3D: tudung & baju kurung bunga merah jambu, tanda nama, memegang buku “Kisah Dato’ Seri Anwar Ibrahim”.
 		</div>
 		<div style={{position: 'absolute', right: 60, top: 160, display: 'flex', gap: 14}}>
-			{[C.blue, C.red, C.yellow, '#1B2A4A', '#C68A5E', '#4A90D9'].map((c) => (
+			{[C.blue, C.red, C.yellow, '#8EC1E8', '#C9A24A', '#F4B8C8'].map((c) => (
 				<div key={c} style={{width: 56, height: 56, borderRadius: 28, background: c, border: '3px solid #fff', boxShadow: '0 2px 8px rgba(0,0,0,0.2)'}} />
 			))}
 		</div>
