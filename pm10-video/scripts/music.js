@@ -1,6 +1,6 @@
 // Procedural ambient pad: C - Am - F - G, 94s, 44.1kHz stereo 16-bit WAV
 const fs = require('fs');
-const SR = 44100, DUR = 95, N = SR * DUR;
+const SR = 44100, DUR = Number(process.argv[3] || 95), N = SR * DUR;
 const chords = [[261.63,329.63,392.0],[220.0,261.63,329.63],[174.61,220.0,261.63],[196.0,246.94,293.66]];
 const bass = [65.41,55.0,87.31,98.0];
 const L = new Float32Array(N), R = new Float32Array(N);

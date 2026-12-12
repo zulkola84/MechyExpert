@@ -11,21 +11,14 @@ import {
 	Easing,
 } from 'remotion';
 import {Anwar, Aina, C} from './characters';
+import narration from './narration.json';
 
 const FONT = 'Inter, "DejaVu Sans", sans-serif';
 const FPS = 30;
 
-export const SCENES = [
-	{id: 'tajuk', sec: 7},
-	{id: 'lahir', sec: 10},
-	{id: 'pendidikan', sec: 10},
-	{id: 'kerjaya', sec: 16},
-	{id: 'reformasi', sec: 12},
-	{id: 'pru15', sec: 14},
-	{id: 'madani', sec: 12},
-	{id: 'senarai', sec: 8},
-	{id: 'penutup', sec: 5},
-];
+// Scene lengths come from the narration timing (scripts/narrate.py)
+export const SCENES: {id: string; sec: number; voice: number}[] = narration;
+export const VOICE_START = 18; // frames into each scene before narration begins
 export const TOTAL_FRAMES = SCENES.reduce((a, s) => a + s.sec * FPS, 0);
 
 // ---------- helpers ----------
@@ -178,7 +171,7 @@ const S2Lahir: React.FC<{dur: number}> = ({dur}) => {
 				<Small>Tarikh lahir</Small>
 				<div style={{fontSize: 64, fontWeight: 900}}>10 Ogos 1947</div>
 			</Card>
-			<Card delay={70} x={1180} y={520} w={640} accent={C.red}>
+			<Card delay={Math.round(dur * 0.45)} x={1180} y={520} w={640} accent={C.red}>
 				<Small>Tempat</Small>
 				Cherok Tok Kun, Bukit Mertajam, <b>Pulau Pinang</b>
 			</Card>
@@ -226,7 +219,7 @@ const S3Pendidikan: React.FC<{dur: number}> = ({dur}) => (
 		<Pop delay={35} x={900} y={280}>
 			<CapIcon />
 		</Pop>
-		<Pop delay={50} x={1230} y={280}>
+		<Pop delay={Math.round(dur * 0.5)} x={1230} y={280}>
 			<GroupIcon />
 		</Pop>
 		<Card delay={60} x={520} y={580} w={620}>
@@ -234,7 +227,7 @@ const S3Pendidikan: React.FC<{dur: number}> = ({dur}) => (
 			Universiti Malaya
 			<div style={{fontSize: 30, fontWeight: 500, color: '#55607F'}}>Ijazah Pengajian Melayu</div>
 		</Card>
-		<Card delay={85} x={1180} y={580} w={640} accent={C.red}>
+		<Card delay={Math.round(dur * 0.5) + 15} x={1180} y={580} w={640} accent={C.red}>
 			<Small>1971</Small>
 			Pengasas bersama <b>ABIM</b>
 			<div style={{fontSize: 30, fontWeight: 500, color: '#55607F'}}>Angkatan Belia Islam Malaysia</div>
@@ -265,7 +258,7 @@ const S4Kerjaya: React.FC<{dur: number}> = ({dur}) => {
 			<div style={{position: 'absolute', left: x0, top: 560, width: span * line, height: 12, background: C.blue, borderRadius: 6}} />
 			{TIMELINE.map((it, i) => {
 				const x = x0 + (span / (TIMELINE.length - 1)) * i;
-				const d = 40 + i * 50;
+				const d = i === 0 ? 30 : i === 5 ? Math.round(dur * 0.78) : Math.round(dur * 0.22) + (i - 1) * Math.round(dur * 0.11);
 				const up = i % 2 === 0;
 				return (
 					<React.Fragment key={it.y}>
@@ -281,7 +274,7 @@ const S4Kerjaya: React.FC<{dur: number}> = ({dur}) => {
 					</React.Fragment>
 				);
 			})}
-			<div style={{position: 'absolute', right: 40, bottom: 10, opacity: interpolate(frame, [330, 360], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
+			<div style={{position: 'absolute', right: 40, bottom: 10, opacity: interpolate(frame, [dur * 0.78, dur * 0.78 + 30], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})}}>
 				<Anwar talking scale={0.55} />
 			</div>
 		</SceneFade>
@@ -290,14 +283,14 @@ const S4Kerjaya: React.FC<{dur: number}> = ({dur}) => {
 
 const S5Reformasi: React.FC<{dur: number}> = ({dur}) => {
 	const frame = useCurrentFrame();
-	const light = interpolate(frame, [150, 230], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const light = interpolate(frame, [dur * 0.45, dur * 0.6], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
 	const bg = `linear-gradient(180deg, rgb(${20 + light * 200},${22 + light * 190},${50 + light * 170}) 0%, rgb(${10 + light * 245},${10 + light * 238},${40 + light * 191}) 100%)`;
 	const sunY = interpolate(light, [0, 1], [1000, 620]);
 	const items = [
 		{d: 20, a: '1998', t: 'Dipecat daripada kerajaan; lahirnya gerakan Reformasi'},
-		{d: 70, a: '1999 & 2015', t: 'Dua kali dipenjarakan'},
-		{d: 160, a: '2018', t: 'Menerima pengampunan diraja penuh'},
-		{d: 210, a: '2018', t: 'Dipilih sebagai Presiden PKR'},
+		{d: Math.round(dur * 0.33), a: '1999 & 2015', t: 'Dua kali dipenjarakan'},
+		{d: Math.round(dur * 0.48), a: '2018', t: 'Menerima pengampunan diraja penuh'},
+		{d: Math.round(dur * 0.68), a: '2018', t: 'Dipilih sebagai Presiden PKR'},
 	];
 	const dark = light < 0.5;
 	return (
@@ -348,7 +341,8 @@ const Confetti: React.FC<{start: number}> = ({start}) => {
 
 const S6PRU: React.FC<{dur: number}> = ({dur}) => {
 	const frame = useCurrentFrame();
-	const flip = useSpring(160, 12);
+	const flipAt = Math.round(dur * 0.4);
+	const flip = useSpring(flipAt, 12);
 	return (
 		<SceneFade dur={dur} bg="#EAF2FF">
 			<Heading text="PRU-15 & Angkat Sumpah" />
@@ -381,10 +375,10 @@ const S6PRU: React.FC<{dur: number}> = ({dur}) => {
 					Kerajaan Perpaduan
 				</div>
 			</div>
-			<div style={{position: 'absolute', right: 40, bottom: 20, transform: `translateY(${(1 - useSpring(190)) * 600}px)`}}>
-				<Anwar wave={frame > 220} scale={1.05} />
+			<div style={{position: 'absolute', right: 40, bottom: 20, transform: `translateY(${(1 - useSpring(flipAt + 30)) * 600}px)`}}>
+				<Anwar wave={frame > flipAt + 60} scale={1.05} />
 			</div>
-			<Confetti start={200} />
+			<Confetti start={Math.round(dur * 0.85)} />
 		</SceneFade>
 	);
 };
@@ -408,7 +402,7 @@ const S7Madani: React.FC<{dur: number}> = ({dur}) => {
 				<div style={{fontSize: 24, fontWeight: 600, color: C.blue}}>dilancar Jan 2023</div>
 			</div>
 			{VALUES.map((v, i) => {
-				const s = spring({frame: frame - 40 - i * 22, fps, config: {damping: 13}});
+				const s = spring({frame: frame - Math.round(dur * 0.4) - i * 30, fps, config: {damping: 13}});
 				const ang = (i / VALUES.length) * Math.PI * 2 - Math.PI / 2 + frame * 0.002 + (1 - s) * 1.5;
 				const r = 360 * s;
 				const x = cx + Math.cos(ang) * r * 1.45;
@@ -499,13 +493,16 @@ export const PM10Video: React.FC = () => {
 	let from = 0;
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			<Audio src={staticFile('music.wav')} volume={(f) => interpolate(f, [0, 30, TOTAL_FRAMES - 60, TOTAL_FRAMES], [0, 0.6, 0.6, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
+			<Audio src={staticFile('music.wav')} volume={(f) => interpolate(f, [0, 30, TOTAL_FRAMES - 60, TOTAL_FRAMES], [0, 0.18, 0.18, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
 			{SCENES.map((s) => {
 				const dur = s.sec * FPS;
 				const Comp = MAP[s.id];
 				const el = (
 					<Sequence key={s.id} from={from} durationInFrames={dur} name={s.id}>
 						<Comp dur={dur} />
+						<Sequence from={VOICE_START} name={`suara-${s.id}`}>
+							<Audio src={staticFile(`narration/${s.id}.mp3`)} volume={1} />
+						</Sequence>
 					</Sequence>
 				);
 				from += dur;

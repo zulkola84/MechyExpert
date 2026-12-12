@@ -4,7 +4,7 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "music": "node scripts/music.js public/music.wav",
+    "music": "node scripts/music.js public/music.wav 150",
     "still": "remotion still src/index.ts CharacterSheet out/character-design.png",
     "render": "npm run music && remotion render src/index.ts PM10 out/PM10-Anwar-Ibrahim.mp4"
   },
