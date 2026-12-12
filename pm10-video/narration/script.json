@@ -1,11 +1,56 @@
 [
-  {"id": "tajuk", "base": 7, "text": "Assalamualaikum dan salam sejahtera! Nama saya Aina. Hari ini, jom kita kenali Perdana Menteri Malaysia yang kesepuluh, Dato' Seri Anwar Ibrahim."},
-  {"id": "lahir", "base": 10, "text": "Dato' Seri Anwar Ibrahim dilahirkan pada sepuluh Ogos, sembilan belas empat puluh tujuh, di Cherok Tok Kun, Bukit Mertajam, Pulau Pinang."},
-  {"id": "pendidikan", "base": 10, "text": "Beliau belajar di Universiti Malaya dalam bidang Pengajian Melayu. Pada tahun sembilan belas tujuh puluh satu, beliau turut mengasaskan ABIM, iaitu Angkatan Belia Islam Malaysia."},
-  {"id": "kerjaya", "base": 16, "text": "Pada tahun sembilan belas lapan puluh dua, beliau menyertai UMNO. Kemudian, beliau memegang beberapa jawatan menteri, iaitu Menteri Kebudayaan, Belia dan Sukan, Menteri Pertanian, Menteri Pendidikan, dan Menteri Kewangan. Pada tahun sembilan belas sembilan puluh tiga, beliau dilantik sebagai Timbalan Perdana Menteri."},
-  {"id": "reformasi", "base": 12, "text": "Pada tahun sembilan belas sembilan puluh lapan, beliau dipecat daripada kerajaan, lalu lahirlah gerakan Reformasi. Beliau pernah dua kali dipenjarakan. Namun, pada tahun dua ribu lapan belas, beliau menerima pengampunan diraja penuh, dan dipilih sebagai Presiden P K R."},
-  {"id": "pru15", "base": 14, "text": "Pilihan Raya Umum kelima belas pada sembilan belas November dua ribu dua puluh dua menghasilkan Parlimen tergantung. Akhirnya, pada dua puluh empat November dua ribu dua puluh dua, Dato' Seri Anwar Ibrahim mengangkat sumpah di Istana Negara sebagai Perdana Menteri yang kesepuluh, dan membentuk Kerajaan Perpaduan."},
-  {"id": "madani", "base": 12, "text": "Beliau memperkenalkan gagasan Malaysia Madani, yang berteraskan enam nilai: Kemampanan, Kesejahteraan, Daya Cipta, Hormat, Keyakinan, dan Ihsan."},
-  {"id": "senarai", "base": 8, "text": "Sejak merdeka, Malaysia telah dipimpin oleh sepuluh orang Perdana Menteri. Dato' Seri Anwar Ibrahim ialah yang kesepuluh."},
-  {"id": "penutup", "base": 5, "text": "Terima kasih kerana menonton! Jumpa lagi!"}
+ {
+  "id": "tajuk",
+  "base": 7,
+  "text": "Assalamualaikum dan salam sejahtera! Nama saya Aina. Hari ini, jom kita kenali Perdana Menteri Malaysia yang kesepuluh, Dato' Seri Anwar Ibrahim.",
+  "subtitle": "Assalamualaikum dan salam sejahtera! Nama saya Aina. Hari ini, jom kita kenali Perdana Menteri Malaysia yang ke-10, Dato' Seri Anwar Ibrahim."
+ },
+ {
+  "id": "lahir",
+  "base": 10,
+  "text": "Dato' Seri Anwar Ibrahim dilahirkan pada sepuluh Ogos, sembilan belas empat puluh tujuh, di Cherok Tok Kun, Bukit Mertajam, Pulau Pinang.",
+  "subtitle": "Dato' Seri Anwar Ibrahim dilahirkan pada 10 Ogos 1947, di Cherok Tok Kun, Bukit Mertajam, Pulau Pinang."
+ },
+ {
+  "id": "pendidikan",
+  "base": 10,
+  "text": "Beliau belajar di Universiti Malaya dalam bidang Pengajian Melayu. Pada tahun sembilan belas tujuh puluh satu, beliau turut mengasaskan ABIM, iaitu Angkatan Belia Islam Malaysia.",
+  "subtitle": "Beliau belajar di Universiti Malaya dalam bidang Pengajian Melayu. Pada tahun 1971, beliau turut mengasaskan ABIM, iaitu Angkatan Belia Islam Malaysia."
+ },
+ {
+  "id": "kerjaya",
+  "base": 16,
+  "text": "Pada tahun sembilan belas lapan puluh dua, beliau menyertai UMNO. Kemudian, beliau memegang beberapa jawatan menteri, iaitu Menteri Kebudayaan, Belia dan Sukan, Menteri Pertanian, Menteri Pendidikan, dan Menteri Kewangan. Pada tahun sembilan belas sembilan puluh tiga, beliau dilantik sebagai Timbalan Perdana Menteri.",
+  "subtitle": "Pada tahun 1982, beliau menyertai UMNO. Kemudian, beliau memegang beberapa jawatan menteri, iaitu Menteri Kebudayaan, Belia dan Sukan, Menteri Pertanian, Menteri Pendidikan, dan Menteri Kewangan. Pada tahun 1993, beliau dilantik sebagai Timbalan Perdana Menteri."
+ },
+ {
+  "id": "reformasi",
+  "base": 12,
+  "text": "Pada tahun sembilan belas sembilan puluh lapan, beliau dipecat daripada kerajaan, lalu lahirlah gerakan Reformasi. Beliau pernah dua kali dipenjarakan. Namun, pada tahun dua ribu lapan belas, beliau menerima pengampunan diraja penuh, dan dipilih sebagai Presiden P K R.",
+  "subtitle": "Pada tahun 1998, beliau dipecat daripada kerajaan, lalu lahirlah gerakan Reformasi. Beliau pernah dua kali dipenjarakan. Namun, pada tahun 2018, beliau menerima pengampunan diraja penuh, dan dipilih sebagai Presiden PKR."
+ },
+ {
+  "id": "pru15",
+  "base": 14,
+  "text": "Pilihan Raya Umum kelima belas pada sembilan belas November dua ribu dua puluh dua menghasilkan Parlimen tergantung. Akhirnya, pada dua puluh empat November dua ribu dua puluh dua, Dato' Seri Anwar Ibrahim mengangkat sumpah di Istana Negara sebagai Perdana Menteri yang kesepuluh, dan membentuk Kerajaan Perpaduan.",
+  "subtitle": "Pilihan Raya Umum ke-15 pada 19 November 2022 menghasilkan Parlimen tergantung. Akhirnya, pada 24 November 2022, Dato' Seri Anwar Ibrahim mengangkat sumpah di Istana Negara sebagai Perdana Menteri ke-10, dan membentuk Kerajaan Perpaduan."
+ },
+ {
+  "id": "madani",
+  "base": 12,
+  "text": "Beliau memperkenalkan gagasan Malaysia Madani, yang berteraskan enam nilai: Kemampanan, Kesejahteraan, Daya Cipta, Hormat, Keyakinan, dan Ihsan.",
+  "subtitle": "Beliau memperkenalkan gagasan Malaysia MADANI, yang berteraskan enam nilai: Kemampanan, Kesejahteraan, Daya Cipta, Hormat, Keyakinan, dan Ihsan."
+ },
+ {
+  "id": "senarai",
+  "base": 8,
+  "text": "Sejak merdeka, Malaysia telah dipimpin oleh sepuluh orang Perdana Menteri. Dato' Seri Anwar Ibrahim ialah yang kesepuluh.",
+  "subtitle": "Sejak merdeka, Malaysia telah dipimpin oleh 10 orang Perdana Menteri. Dato' Seri Anwar Ibrahim ialah yang ke-10."
+ },
+ {
+  "id": "penutup",
+  "base": 5,
+  "text": "Terima kasih kerana menonton! Jumpa lagi!",
+  "subtitle": "Terima kasih kerana menonton! Jumpa lagi!"
+ }
 ]

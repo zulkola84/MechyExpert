@@ -12,13 +12,13 @@ import {
 } from 'remotion';
 import {Anwar, Aina, C} from './characters';
 import narration from './narration.json';
+import {CUES, VOICE_START} from './subtitles';
 
 const FONT = 'Inter, "DejaVu Sans", sans-serif';
 const FPS = 30;
 
 // Scene lengths come from the narration timing (scripts/narrate.py)
 export const SCENES: {id: string; sec: number; voice: number}[] = narration;
-export const VOICE_START = 18; // frames into each scene before narration begins
 export const TOTAL_FRAMES = SCENES.reduce((a, s) => a + s.sec * FPS, 0);
 
 // ---------- helpers ----------
@@ -133,7 +133,7 @@ const S1Tajuk: React.FC<{dur: number}> = ({dur}) => {
 					Dato&apos; Seri Anwar Ibrahim
 				</div>
 			</div>
-			<div style={{position: 'absolute', right: 230, bottom: 30, transform: `translateY(${(1 - a) * 600}px)`}}>
+			<div style={{position: 'absolute', right: 70, bottom: 30, transform: `translateY(${(1 - a) * 600}px)`}}>
 				<Anwar wave={frame > 70} scale={1.35} />
 			</div>
 		</SceneFade>
@@ -391,7 +391,7 @@ const S7Madani: React.FC<{dur: number}> = ({dur}) => {
 	const {fps} = useVideoConfig();
 	const center = useSpring(10, 10);
 	const cx = 960;
-	const cy = 590;
+	const cy = 560;
 	return (
 		<SceneFade dur={dur} bg={C.blue}>
 			<Stripes opacity={0.05} />
@@ -406,7 +406,7 @@ const S7Madani: React.FC<{dur: number}> = ({dur}) => {
 				const ang = (i / VALUES.length) * Math.PI * 2 - Math.PI / 2 + frame * 0.002 + (1 - s) * 1.5;
 				const r = 360 * s;
 				const x = cx + Math.cos(ang) * r * 1.45;
-				const y = cy + Math.sin(ang) * r * 0.95;
+				const y = cy + Math.sin(ang) * r * 0.85;
 				return (
 					<div key={v} style={{position: 'absolute', left: x - 140, top: y - 45, width: 280, height: 90, borderRadius: 45, background: COLORS[i], color: C.white, fontSize: 36, fontWeight: 800, display: 'flex', alignItems: 'center', justifyContent: 'center', opacity: s, boxShadow: '0 10px 30px rgba(0,0,0,0.3)'}}>
 						{v}
@@ -466,10 +466,10 @@ const S9Penutup: React.FC<{dur: number}> = ({dur}) => {
 				<div style={{fontSize: 96, fontWeight: 900}}>Terima kasih kerana menonton!</div>
 				<div style={{fontSize: 40, color: C.yellow, fontWeight: 700, marginTop: 10}}>Perdana Menteri Malaysia Ke-10 · Dato&apos; Seri Anwar Ibrahim</div>
 			</div>
-			<div style={{position: 'absolute', left: 760, bottom: 30}}>
+			<div style={{position: 'absolute', left: 760, bottom: 125}}>
 				<Aina talking scale={1.05} />
 			</div>
-			<div style={{position: 'absolute', left: 980, bottom: 30}}>
+			<div style={{position: 'absolute', left: 980, bottom: 125}}>
 				<Anwar wave scale={1.05} />
 			</div>
 			<AbsoluteFill style={{background: '#000', opacity: end}} />
@@ -508,6 +508,35 @@ export const PM10Video: React.FC = () => {
 				from += dur;
 				return el;
 			})}
+			<Subtitles />
+		</AbsoluteFill>
+	);
+};
+
+// ---------- Burned-in subtitles ----------
+const Subtitles: React.FC = () => {
+	const frame = useCurrentFrame();
+	const cue = CUES.find((c) => frame >= c.start && frame < c.end);
+	if (!cue) return null;
+	const o = interpolate(frame, [cue.start, cue.start + 4, cue.end - 4, cue.end], [0, 1, 1, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	return (
+		<AbsoluteFill style={{justifyContent: 'flex-end', alignItems: 'center', paddingBottom: 46, fontFamily: FONT, pointerEvents: 'none'}}>
+			<div
+				style={{
+					opacity: o,
+					maxWidth: 1100,
+					background: 'rgba(0,0,0,0.74)',
+					color: '#FFFFFF',
+					fontSize: 44,
+					fontWeight: 600,
+					lineHeight: 1.3,
+					textAlign: 'center',
+					padding: '12px 30px',
+					borderRadius: 14,
+				}}
+			>
+				{cue.text}
+			</div>
 		</AbsoluteFill>
 	);
 };

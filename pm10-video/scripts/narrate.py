@@ -13,7 +13,7 @@ for s in script:
     os.remove(raw)
     d = float(subprocess.check_output(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', fin]))
     sec = max(s['base'], math.ceil(d + LEAD + TAIL))
-    timing.append({'id': s['id'], 'sec': sec, 'voice': round(d, 2), 'text': s['text']})
+    timing.append({'id': s['id'], 'sec': sec, 'voice': round(d, 2), 'text': s['text'], 'subtitle': s.get('subtitle', s['text'])})
     print(f"{s['id']:12s} voice {d:5.1f}s  scene {sec}s")
 json.dump(timing, open(os.path.join(root, 'src/narration.json'), 'w'), ensure_ascii=False, indent=1)
 print('total', sum(t['sec'] for t in timing))
